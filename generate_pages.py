@@ -3,6 +3,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 from datetime import date
 
 # ==========================================
@@ -13,8 +14,21 @@ AMAZON_TAG = "techverglei00-21"
 INDEXNOW_KEY = "0bfe80c8a0c84699bfcf904f5d4936a2"
 INPUT_JSON = "modelle.json"
 OUTPUT_DIR = "modelle"          # Unterordner für saubere URLs: /modelle/upgrade-lenovo-legion-5-15.html
-MAX_SEITEN = 150                # Startwert: 150 beliebte Modelle (später schrittweise auf 300/500 erhöhen)
-SEND_INDEXNOW = True            # True = meldet alle neuen URLs am Ende automatisch an Bing
+MAX_SEITEN = 300                # Gleichmäßiger Marken-Mix über 300 beliebte Modelle
+SEND_INDEXNOW = True            # True = meldet neue URLs per IndexNow an Bing
+
+# Bevorzugte Marken-Reihenfolge für den gleichmäßigen Round-Robin-Mix
+MARKEN_REIHENFOLGE = [
+    "lenovo",
+    "dell",
+    "hp",
+    "asus",
+    "acer",
+    "msi",
+    "apple",
+    "gigabyte",
+    "samsung",
+]
 
 # Feste Haupt- und Ratgeberseiten für die sitemap.xml
 STATISCHE_SEITEN = [
@@ -26,6 +40,7 @@ STATISCHE_SEITEN = [
     {"loc": f"{DOMAIN}/ratgeber-laptop-aufruesten.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-ddr4-ddr5.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-ps5-ssd.html", "priority": "0.8", "changefreq": "monthly"},
+    {"loc": f"{DOMAIN}/{OUTPUT_DIR}/", "priority": "0.8", "changefreq": "weekly"},
 ]
 
 
@@ -60,7 +75,39 @@ def is_notebook(kategorie: str) -> bool:
     if not kategorie:
         return True
     k = kategorie.lower()
-    return any(word in k for word in ["notebook", "laptop", "ultrabook"])
+    return any(word in k for word in ["notebook", "laptop", "ultrabook", "macbook"])
+
+
+def select_balanced_models(modelle: list, limit: int) -> list:
+    """Wählt per Round-Robin gleichmäßig Modelle aus allen Herstellern aus."""
+    by_brand = defaultdict(list)
+    for m in modelle:
+        brand = m.get("hersteller", "Sonstige").strip()
+        by_brand[brand.lower()].append(m)
+
+    ordered_keys = []
+    for preferred in MARKEN_REIHENFOLGE:
+        if preferred in by_brand:
+            ordered_keys.append(preferred)
+    for key in sorted(by_brand.keys()):
+        if key not in ordered_keys:
+            ordered_keys.append(key)
+
+    selected = []
+    idx = 0
+    while len(selected) < limit:
+        added_in_round = False
+        for key in ordered_keys:
+            if idx < len(by_brand[key]):
+                selected.append(by_brand[key][idx])
+                added_in_round = True
+                if len(selected) >= limit:
+                    break
+        if not added_in_round:
+            break
+        idx += 1
+
+    return selected
 
 
 def build_html(modell: dict, filename: str) -> str:
@@ -231,7 +278,7 @@ def build_html(modell: dict, filename: str) -> str:
         <a href="../berater.html" class="bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded font-semibold transition">⚡ RAM-Berater</a>
         <a href="../ssd-berater.html" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded transition">💾 SSD-Berater</a>
         <a href="../gpu-berater.html" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded transition">🎮 GPU-Berater</a>
-        <a href="../" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded transition">← Übersicht</a>
+        <a href="./" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded transition">Alle Modelle</a>
       </nav>
     </div>
   </header>
@@ -241,7 +288,7 @@ def build_html(modell: dict, filename: str) -> str:
     <nav aria-label="Breadcrumb" class="text-xs text-gray-500 flex flex-wrap gap-1.5">
       <a href="../" class="hover:text-emerald-700">Startseite</a>
       <span>/</span>
-      <a href="../berater.html" class="hover:text-emerald-700">Hardware-Berater</a>
+      <a href="./" class="hover:text-emerald-700">Modell-Verzeichnis</a>
       <span>/</span>
       <span class="text-gray-800 font-semibold">{escape_html(full_name)}</span>
     </nav>
@@ -317,6 +364,8 @@ def build_html(modell: dict, filename: str) -> str:
     <div class="flex flex-wrap justify-center gap-4">
       <a href="../" class="hover:text-white">Startseite</a>
       <span>·</span>
+      <a href="./" class="hover:text-white">Modell-Verzeichnis</a>
+      <span>·</span>
       <a href="../berater.html" class="hover:text-white">RAM-Berater</a>
       <span>·</span>
       <a href="../ssd-berater.html" class="hover:text-white">SSD-Berater</a>
@@ -330,6 +379,54 @@ def build_html(modell: dict, filename: str) -> str:
 </body>
 </html>
 """
+
+
+def write_directory_index(entries: list):
+    """Erstellt modelle/index.html sortiert nach Hersteller und Modellname."""
+    entries_sorted = sorted(entries, key=lambda x: (x["hersteller"].lower(), x["name"].lower()))
+    links = [
+        f'<a href="{e["filename"]}" class="p-3 bg-white rounded-lg border hover:border-emerald-500 transition flex justify-between items-center text-xs">'
+        f'<span class="font-semibold text-gray-800">{escape_html(e["name"])}</span>'
+        f'<span class="text-emerald-700 font-bold">→</span></a>'
+        for e in entries_sorted
+    ]
+
+    page = f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modell-Verzeichnis: RAM &amp; SSD Upgrades | TechVergleich24</title>
+  <meta name="description" content="Alle {len(entries_sorted)} Hardware-Upgrade-Guides für Laptops und PCs von Lenovo, Dell, HP, ASUS, Acer &amp; MSI im Überblick.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{DOMAIN}/{OUTPUT_DIR}/">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white py-5 px-4 shadow">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <a href="../" class="text-xl font-bold hover:text-emerald-400">TechVergleich24</a>
+      <a href="../berater.html" class="bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded text-sm font-semibold">⚡ RAM-Berater</a>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full space-y-6">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-extrabold text-gray-900">Modell-Verzeichnis: RAM &amp; SSD Upgrade-Guides ({len(entries_sorted)})</h1>
+      <p class="text-xs text-gray-600">Wähle dein Notebook- oder PC-Modell für technische Daten zu Steckplätzen, maximalem RAM und M.2 SSDs.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+      {"".join(links)}
+    </div>
+  </main>
+  <footer class="bg-gray-900 text-gray-400 py-6 px-4 text-xs text-center">
+    <a href="../" class="hover:text-white">Startseite</a> · <a href="../impressum.html" class="hover:text-white">Impressum &amp; Datenschutz</a>
+  </footer>
+</body>
+</html>
+"""
+    with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"{OUTPUT_DIR}/index.html mit {len(entries_sorted)} Links aktualisiert.")
 
 
 def write_sitemap(all_urls: list):
@@ -352,31 +449,6 @@ def write_sitemap(all_urls: list):
     print(f"sitemap.xml mit {len(all_urls)} URLs aktualisiert.")
 
 
-def submit_indexnow(urls: list):
-    if not urls:
-        return
-    payload = json.dumps(
-        {
-            "host": "techvergleich24.de",
-            "key": INDEXNOW_KEY,
-            "keyLocation": f"{DOMAIN}/{INDEXNOW_KEY}.txt",
-            "urlList": urls,
-        }
-    ).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://api.indexnow.org/indexnow",
-        data=payload,
-        headers={"Content-Type": "application/json; charset=utf-8"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            print(f"IndexNow erfolgreich gesendet (HTTP {resp.status}) für {len(urls)} URLs.")
-    except Exception as e:
-        print(f"IndexNow Hinweis (kann nach dem GitHub-Upload erneut ausgeführt werden): {e}")
-
-
 def main():
     if not os.path.exists(INPUT_JSON):
         print(f"Fehler: {INPUT_JSON} nicht im aktuellen Ordner gefunden.")
@@ -389,11 +461,14 @@ def main():
 
     sitemap_entries = list(STATISCHE_SEITEN)
     generated_urls = []
+    directory_entries = []
     seen_filenames = set()
 
-    auswahl = modelle[:MAX_SEITEN]
+    auswahl = select_balanced_models(modelle, MAX_SEITEN)
     for m in auswahl:
-        raw_id = m.get("id") or f"{m.get('hersteller', '')}-{m.get('titel', '')}"
+        hersteller = m.get("hersteller", "").strip()
+        titel = m.get("titel", "").strip()
+        raw_id = m.get("id") or f"{hersteller}-{titel}"
         slug = slugify(raw_id)
         if not slug:
             continue
@@ -409,16 +484,20 @@ def main():
 
         full_url = f"{DOMAIN}/{OUTPUT_DIR}/{filename}"
         generated_urls.append(full_url)
+        directory_entries.append(
+            {
+                "hersteller": hersteller,
+                "name": f"{hersteller} {titel}".strip(),
+                "filename": filename,
+            }
+        )
         sitemap_entries.append(
             {"loc": full_url, "priority": "0.7", "changefreq": "monthly"}
         )
 
+    write_directory_index(directory_entries)
     write_sitemap(sitemap_entries)
-    print(f"Fertig! {len(generated_urls)} Modell-Seiten im Ordner '{OUTPUT_DIR}/' erstellt.")
-
-    # Optional: IndexNow erst senden, nachdem die Dateien auf GitHub hochgeladen wurden
-    if SEND_INDEXNOW and generated_urls:
-        print("Tipp: Lade zuerst den Ordner 'modelle/' und 'sitemap.xml' auf GitHub hoch, bevor du IndexNow sendest.")
+    print(f"Fertig! {len(generated_urls)} Modell-Seiten (Marken-Mix) im Ordner '{OUTPUT_DIR}/' erstellt.")
 
 
 if __name__ == "__main__":
