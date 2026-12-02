@@ -40,6 +40,7 @@ STATISCHE_SEITEN = [
     {"loc": f"{DOMAIN}/ratgeber-laptop-aufruesten.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-ddr4-ddr5.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-ps5-ssd.html", "priority": "0.8", "changefreq": "monthly"},
+    {"loc": f"{DOMAIN}/ratgeber-steam-deck-ssd.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/{OUTPUT_DIR}/", "priority": "0.8", "changefreq": "weekly"},
 ]
 
