@@ -1,0 +1,204 @@
+[
+  {
+    "id": "samsung-galaxy-s26-ultra",
+    "hersteller": "Samsung",
+    "modell": "Galaxy S26 Ultra (512 GB)",
+    "os": "Android",
+    "kategorie": "Flaggschiff",
+    "fokus": ["kamera", "display", "leistung"],
+    "preisCa": 1349,
+    "display": "6,9\" QHD+ Dynamic AMOLED 2X (1–120 Hz, entspiegelt)",
+    "kamera": "200 MP Hauptkamera + 50 MP 5x Periskop + 50 MP Ultraweitwinkel",
+    "akku": "5.000 mAh · 45W Schnellladen",
+    "chip": "Snapdragon 8 Elite for Galaxy",
+    "badge": "🏆 Testsieger Android",
+    "fazit": "Das kompletteste Android-Smartphone mit integriertem S Pen, extrem entspiegeltem Display und überragendem Zoom-System.",
+    "vorteile": [
+      "Herausragendes 6,9-Zoll-Display mit Anti-Reflexions-Beschichtung",
+      "Vielseitiges Kamera-Setup inkl. 5x-Periskop-Tele und 8K-Video",
+      "Integrierter S Pen & 7 Jahre Android- und Sicherheits-Updates",
+      "Enorme Performance für Gaming und Galaxy AI"
+    ],
+    "nachteile": [
+      "Hoher Anschaffungspreis und relativ groß/schwer (ca. 218 g)",
+      "Ladegeschwindigkeit (45W) langsamer als bei Xiaomi oder OnePlus"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Samsung+Galaxy+S26+Ultra+512GB&tag=techverglei00-21"
+  },
+  {
+    "id": "apple-iphone-17-pro-max",
+    "hersteller": "Apple",
+    "modell": "iPhone 17 Pro Max (256 GB)",
+    "os": "iOS",
+    "kategorie": "Flaggschiff",
+    "fokus": ["kamera", "akku", "leistung"],
+    "preisCa": 1399,
+    "display": "6,9\" Super Retina XDR OLED (120 Hz ProMotion)",
+    "kamera": "48 MP Triple-Kamera + 5x Tetraprism-Tele + ProRes Log",
+    "akku": "Bis zu 33 Std. Videowiedergabe · MagSafe",
+    "chip": "Apple A19 Pro",
+    "badge": "🎥 Beste Video-Kamera",
+    "fazit": "Referenz bei Videoaufnahmen, Akkulaufzeit und Wertstabilität im Apple-Ökosystem.",
+    "vorteile": [
+      "Unübertroffene Videoqualität und exzellente Farbgenauigkeit",
+      "Extrem starke Akkulaufzeit im Alltag",
+      "Sehr hohe Wertstabilität und langer iOS-Support",
+      "Nahtlose Integration mit Mac, iPad, Apple Watch & AirPods"
+    ],
+    "nachteile": [
+      "Sehr teuer und geschlossenes iOS-Ökosystem",
+      "Relativ langsames Laden per Kabel im Vergleich zur Konkurrenz"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Apple+iPhone+17+Pro+Max+256GB&tag=techverglei00-21"
+  },
+  {
+    "id": "google-pixel-10-pro",
+    "hersteller": "Google",
+    "modell": "Pixel 10 Pro (256 GB)",
+    "os": "Android",
+    "kategorie": "Oberklasse",
+    "fokus": ["kamera", "kompakt"],
+    "preisCa": 999,
+    "display": "6,3\" Super Actua LTPO OLED (1–120 Hz)",
+    "kamera": "50 MP Hauptkamera + 48 MP 5x Tele + 48 MP Ultraweitwinkel",
+    "akku": "4.700 mAh · 30W Laden + Qi2",
+    "chip": "Google Tensor G5",
+    "badge": "📸 Foto- & KI-Spezialist",
+    "fazit": "Kompaktes Pro-Smartphone mit der besten Point-and-Shoot-Kamera und sauberem Android ohne Bloatware.",
+    "vorteile": [
+      "Handliches 6,3-Zoll-Format trotz voller Pro-Kamera-Ausstattung",
+      "Exzellente Nacht- und Porträtfotos ohne Nachbearbeitung",
+      "7 Jahre direkte Pixel-Updates und starke KI-Funktionen"
+    ],
+    "nachteile": [
+      "Reine Gaming-Grafikleistung liegt hinter dem Snapdragon 8 Elite",
+      "Akku lädt spürbar langsamer als bei chinesischen Rivalen"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Google+Pixel+10+Pro+256GB&tag=techverglei00-21"
+  },
+  {
+    "id": "samsung-galaxy-s26-plus",
+    "hersteller": "Samsung",
+    "modell": "Galaxy S26+ (256 GB)",
+    "os": "Android",
+    "kategorie": "Oberklasse",
+    "fokus": ["display", "akku", "leistung"],
+    "preisCa": 979,
+    "display": "6,7\" QHD+ Dynamic AMOLED 2X (1–120 Hz)",
+    "kamera": "50 MP Hauptkamera + 10 MP 3x Tele + 12 MP Ultraweitwinkel",
+    "akku": "4.900 mAh · 45W Schnellladen",
+    "chip": "Snapdragon 8 Elite / Exynos",
+    "badge": "⚖️ Top Preis-Leistung High-End",
+    "fazit": "Fast alle Stärken des S26 Ultra im schlankeren, deutlich leichteren Gehäuse ohne S Pen.",
+    "vorteile": [
+      "Scharfes 6,7-Zoll QHD+-Display und großer 4.900-mAh-Akku",
+      "Deutlich leichter und handlicher als das Ultra-Modell",
+      "7 Jahre Android-Updates und sehr schneller Fingerabdrucksensor"
+    ],
+    "nachteile": [
+      "Kein 5x-Periskop-Zoom und kein S Pen",
+      "Keine Anti-Reflexions-Beschichtung wie beim S26 Ultra"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Samsung+Galaxy+S26+Plus+256GB&tag=techverglei00-21"
+  },
+  {
+    "id": "xiaomi-15-ultra",
+    "hersteller": "Xiaomi",
+    "modell": "Xiaomi 15 Ultra (512 GB)",
+    "os": "Android",
+    "kategorie": "Flaggschiff",
+    "fokus": ["kamera", "akku", "leistung"],
+    "preisCa": 1249,
+    "display": "6,73\" WQHD+ AMOLED (1–120 Hz, 3.200 Nits)",
+    "kamera": "50 MP 1-Zoll-Sensor + 200 MP Leica Periskop-Tele",
+    "akku": "5.410 mAh · 90W HyperCharge + 80W Wireless",
+    "chip": "Snapdragon 8 Elite",
+    "badge": "🔭 Leica Kamera-Monster",
+    "fazit": "1-Zoll-Hauptsensor, Leica-Optik und extrem schnelles 90W-Laden für Foto-Enthusiasten.",
+    "vorteile": [
+      "Riesiger 1-Zoll-Kamerasensor mit natürlichem Bokeh",
+      "Extrem schnelles 90W-Laden (voll in ca. 35 Minuten)",
+      "Starker 5.410-mAh-Akku und sehr helles Display"
+    ],
+    "nachteile": [
+      "Großer, schwerer Kamerabuckel auf der Rückseite",
+      "HyperOS enthält ab Werk einige vorinstallierte Apps"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Xiaomi+15+Ultra+512GB&tag=techverglei00-21"
+  },
+  {
+    "id": "apple-iphone-17",
+    "hersteller": "Apple",
+    "modell": "iPhone 17 (128 GB)",
+    "os": "iOS",
+    "kategorie": "Oberklasse",
+    "fokus": ["kompakt", "leistung"],
+    "preisCa": 899,
+    "display": "6,1\" Super Retina XDR OLED (120 Hz)",
+    "kamera": "48 MP Fusion-Hauptkamera + 12 MP Ultraweitwinkel",
+    "akku": "Bis zu 22 Std. Videowiedergabe · MagSafe",
+    "chip": "Apple A19",
+    "badge": "📱 Kompakter Allrounder",
+    "fazit": "Leichtes, handliches iPhone mit starkem Chip und 120-Hz-Display – für die meisten Apple-Nutzer völlig ausreichend.",
+    "vorteile": [
+      "Sehr handlich und leicht (ca. 170 g)",
+      "Endlich 120-Hz-Display auch im Standard-Modell",
+      "Hervorragende Hauptkamera und langer Software-Support"
+    ],
+    "nachteile": [
+      "Kein optisches Tele-Objektiv für weiten Zoom",
+      "128 GB Basisspeicher für 4K-Videos knapp bemessen"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Apple+iPhone+17+128GB&tag=techverglei00-21"
+  },
+  {
+    "id": "samsung-galaxy-a56",
+    "hersteller": "Samsung",
+    "modell": "Galaxy A56 5G (256 GB)",
+    "os": "Android",
+    "kategorie": "Mittelklasse",
+    "fokus": ["akku", "display"],
+    "preisCa": 399,
+    "display": "6,7\" FHD+ Super AMOLED (120 Hz)",
+    "kamera": "50 MP OIS Hauptkamera + 12 MP Ultraweitwinkel + 5 MP Makro",
+    "akku": "5.000 mAh · 45W Schnellladen",
+    "chip": "Exynos 1580",
+    "badge": "💰 Preis-Leistungs-Tipp unter 450 €",
+    "fazit": "Das vernünftigste Mittelklasse-Smartphone mit starkem 120-Hz-AMOLED, langem Akku und 6 Jahren Updates.",
+    "vorteile": [
+      "Sehr gutes Preis-Leistungs-Verhältnis unter 450 Euro",
+      "Helles 120-Hz-Super-AMOLED-Display & IP67-Wasserschutz",
+      "6 Jahre Betriebssystem- und Sicherheitsupdates"
+    ],
+    "nachteile": [
+      "Kein kabelloses Laden (Wireless Charging) und kein Tele-Zoom",
+      "Prozessor für aufwendige 3D-Spiele nur mittelmäßig"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Samsung+Galaxy+A56+5G+256GB&tag=techverglei00-21"
+  },
+  {
+    "id": "google-pixel-9a",
+    "hersteller": "Google",
+    "modell": "Pixel 9a (128 GB)",
+    "os": "Android",
+    "kategorie": "Mittelklasse",
+    "fokus": ["kamera", "kompakt", "akku"],
+    "preisCa": 449,
+    "display": "6,3\" Actua OLED (120 Hz)",
+    "kamera": "48 MP Hauptkamera + 13 MP Ultraweitwinkel",
+    "akku": "5.100 mAh · 23W Laden",
+    "chip": "Google Tensor G4",
+    "badge": "📷 Beste Kamera unter 500 €",
+    "fazit": "Schlägt in der Fotoqualität jedes andere Smartphone seiner Preisklasse und bietet 7 Jahre Updates.",
+    "vorteile": [
+      "Klassenbeste Fotoqualität bei Tag und Nacht unter 500 Euro",
+      "Großer 5.100-mAh-Akku im kompakten 6,3-Zoll-Gehäuse",
+      "7 Jahre Android-Updates direkt von Google"
+    ],
+    "nachteile": [
+      "Relativ langsame Ladegeschwindigkeit (23W)",
+      "Etwas breitere Displayränder als bei den Pro-Modellen"
+    ],
+    "amazonUrl": "https://www.amazon.de/s?k=Google+Pixel+9a+128GB&tag=techverglei00-21"
+  }
+]
