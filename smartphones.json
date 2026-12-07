@@ -5,7 +5,11 @@
     "modell": "Galaxy S26 Ultra (512 GB)",
     "os": "Android",
     "kategorie": "Flaggschiff",
-    "fokus": ["kamera", "display", "leistung"],
+    "fokus": [
+      "kamera",
+      "display",
+      "leistung"
+    ],
     "preisCa": 1349,
     "display": "6,9\" QHD+ Dynamic AMOLED 2X (1–120 Hz, entspiegelt)",
     "kamera": "200 MP Hauptkamera + 50 MP 5x Periskop + 50 MP Ultraweitwinkel",
@@ -31,7 +35,11 @@
     "modell": "iPhone 17 Pro Max (256 GB)",
     "os": "iOS",
     "kategorie": "Flaggschiff",
-    "fokus": ["kamera", "akku", "leistung"],
+    "fokus": [
+      "kamera",
+      "akku",
+      "leistung"
+    ],
     "preisCa": 1399,
     "display": "6,9\" Super Retina XDR OLED (120 Hz ProMotion)",
     "kamera": "48 MP Triple-Kamera + 5x Tetraprism-Tele + ProRes Log",
@@ -57,7 +65,10 @@
     "modell": "Pixel 10 Pro (256 GB)",
     "os": "Android",
     "kategorie": "Oberklasse",
-    "fokus": ["kamera", "kompakt"],
+    "fokus": [
+      "kamera",
+      "kompakt"
+    ],
     "preisCa": 999,
     "display": "6,3\" Super Actua LTPO OLED (1–120 Hz)",
     "kamera": "50 MP Hauptkamera + 48 MP 5x Tele + 48 MP Ultraweitwinkel",
@@ -82,7 +93,11 @@
     "modell": "Galaxy S26+ (256 GB)",
     "os": "Android",
     "kategorie": "Oberklasse",
-    "fokus": ["display", "akku", "leistung"],
+    "fokus": [
+      "display",
+      "akku",
+      "leistung"
+    ],
     "preisCa": 979,
     "display": "6,7\" QHD+ Dynamic AMOLED 2X (1–120 Hz)",
     "kamera": "50 MP Hauptkamera + 10 MP 3x Tele + 12 MP Ultraweitwinkel",
@@ -107,7 +122,11 @@
     "modell": "Xiaomi 15 Ultra (512 GB)",
     "os": "Android",
     "kategorie": "Flaggschiff",
-    "fokus": ["kamera", "akku", "leistung"],
+    "fokus": [
+      "kamera",
+      "akku",
+      "leistung"
+    ],
     "preisCa": 1249,
     "display": "6,73\" WQHD+ AMOLED (1–120 Hz, 3.200 Nits)",
     "kamera": "50 MP 1-Zoll-Sensor + 200 MP Leica Periskop-Tele",
@@ -132,7 +151,10 @@
     "modell": "iPhone 17 (128 GB)",
     "os": "iOS",
     "kategorie": "Oberklasse",
-    "fokus": ["kompakt", "leistung"],
+    "fokus": [
+      "kompakt",
+      "leistung"
+    ],
     "preisCa": 899,
     "display": "6,1\" Super Retina XDR OLED (120 Hz)",
     "kamera": "48 MP Fusion-Hauptkamera + 12 MP Ultraweitwinkel",
@@ -157,7 +179,10 @@
     "modell": "Galaxy A56 5G (256 GB)",
     "os": "Android",
     "kategorie": "Mittelklasse",
-    "fokus": ["akku", "display"],
+    "fokus": [
+      "akku",
+      "display"
+    ],
     "preisCa": 399,
     "display": "6,7\" FHD+ Super AMOLED (120 Hz)",
     "kamera": "50 MP OIS Hauptkamera + 12 MP Ultraweitwinkel + 5 MP Makro",
@@ -182,7 +207,11 @@
     "modell": "Pixel 9a (128 GB)",
     "os": "Android",
     "kategorie": "Mittelklasse",
-    "fokus": ["kamera", "kompakt", "akku"],
+    "fokus": [
+      "kamera",
+      "kompakt",
+      "akku"
+    ],
     "preisCa": 449,
     "display": "6,3\" Actua OLED (120 Hz)",
     "kamera": "48 MP Hauptkamera + 13 MP Ultraweitwinkel",
@@ -200,5 +229,62 @@
       "Etwas breitere Displayränder als bei den Pro-Modellen"
     ],
     "amazonUrl": "https://www.amazon.de/s?k=Google+Pixel+9a+128GB&tag=techverglei00-21"
+  },
+  {
+    "hersteller": "OnePlus",
+    "modell": "OnePlus 13 (256 GB)",
+    "os": "Android",
+    "kategorie": "Flaggschiff",
+    "fokus": [
+      "akku",
+      "leistung",
+      "display"
+    ],
+    "preisCa": 699,
+    "display": "6,82\" LTPO-AMOLED, 3168 x 1440 Pixel, 120 Hz, bis 4.500 Nits",
+    "kamera": "50 MP Hauptkamera + 50 MP 3x-Tele + 50 MP Ultraweitwinkel (Hasselblad)",
+    "akku": "6.000 mAh, 100W kabelgebunden, 50W kabellos",
+    "chip": "Qualcomm Snapdragon 8 Elite",
+    "badge": "🔋 Akku- & Tempo-Champion",
+    "fazit": "Das OnePlus 13 kombiniert Spitzenleistung mit einem überragenden Display und außergewöhnlicher Ausdauer zu einem attraktiven Straßenpreis. Ideal für Power-User, die maximale Geschwindigkeit und extrem kurze Ladezeiten suchen.",
+    "vorteile": [
+      "Ausdauernder 6.000-mAh-Akku mit 100W-Schnellladen",
+      "Brillantes 120-Hz-LTPO-Display mit hoher Helligkeit",
+      "Kompromisslose Performance durch Snapdragon 8 Elite"
+    ],
+    "nachteile": [
+      "Kein 100W-Netzteil im Lieferumfang enthalten",
+      "Recht großes und schweres Gehäuse"
+    ],
+    "id": "oneplus-oneplus-13",
+    "amazonUrl": "https://www.amazon.de/s?k=OnePlus+OnePlus+13+%28256+GB%29&tag=techverglei00-21"
+  },
+  {
+    "hersteller": "Nothing",
+    "modell": "Nothing Phone (3a) Pro (256 GB)",
+    "os": "Android",
+    "kategorie": "Mittelklasse",
+    "fokus": [
+      "kamera",
+      "display"
+    ],
+    "preisCa": 379,
+    "display": "6,77\" AMOLED, 2392 x 1080 Pixel, 120 Hz, bis 3.000 Nits",
+    "kamera": "50 MP Hauptkamera + 50 MP 3x-Periskop-Tele + 8 MP Ultraweitwinkel",
+    "akku": "5.000 mAh, 50W kabelgebunden",
+    "chip": "Qualcomm Snapdragon 7s Gen 3",
+    "badge": "✨ Mittelklasse mit Periskop-Zoom",
+    "fazit": "Das Nothing Phone (3a) Pro punktet mit seinem eigenständigen Design, sauberer Software und einer in dieser Preisklasse seltenen 3fach-Periskop-Kamera. Eine klare Empfehlung für preisbewusste Käufer, die Wert auf Stil und gute Zoom-Fotos legen.",
+    "vorteile": [
+      "Starke 50-MP-Periskop-Telekamera für diese Preisklasse",
+      "Aufgeräumtes Nothing OS ohne störende Bloatware",
+      "Markantes transparentes Design mit Glyph-Beleuchtung"
+    ],
+    "nachteile": [
+      "Kein kabelloses Laden unterstützt",
+      "Ultraweitwinkelkamera fällt qualitativ ab"
+    ],
+    "id": "nothing-nothing-phone",
+    "amazonUrl": "https://www.amazon.de/s?k=Nothing+Nothing+Phone+%283a%29+Pro+%28256+GB%29&tag=techverglei00-21"
   }
 ]

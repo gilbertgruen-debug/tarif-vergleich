@@ -1,5 +1,29 @@
 [
   {
+    "hersteller": "ASUS",
+    "titel": "NUC 14 Pro",
+    "kategorie": "Mini-PC",
+    "standardRamGB": 16,
+    "maxRamGB": 96,
+    "slotsInfo": "2x DDR5 SO-DIMM Steckplätze",
+    "ramTyp": "DDR5-5600 SO-DIMM",
+    "hinweisStandard": "Je nach Ausführung wird der kompakte ASUS NUC 14 Pro als Barebone ohne RAM oder mit 16 GB Arbeitsspeicher ausgeliefert.",
+    "hinweisUpgrade": "Dank zweier leicht zugänglicher SO-DIMM-Slots lässt sich der Mini-PC auf 32 GB, 64 GB oder maximal 96 GB (2x 48 GB) DDR5-RAM aufrüsten.",
+    "id": "asus-nuc-14-pro"
+  },
+  {
+    "hersteller": "Lenovo",
+    "titel": "ThinkBook 16 Gen 7",
+    "kategorie": "Notebook",
+    "standardRamGB": 16,
+    "maxRamGB": 64,
+    "slotsInfo": "2x DDR5 SO-DIMM Steckplätze",
+    "ramTyp": "DDR5-5600 SO-DIMM",
+    "hinweisStandard": "In der Standardkonfiguration ist das ThinkBook 16 Gen 7 häufig mit einem einzelnen 16 GB DDR5-Modul bestückt, sodass ein Steckplatz frei bleibt.",
+    "hinweisUpgrade": "Für optimale Leistung empfiehlt sich das Nachrüsten eines zweiten 16-GB-Moduls für Dual-Channel-Betrieb oder ein Vollausbau auf bis zu 64 GB (2x 32 GB).",
+    "id": "lenovo-thinkbook-16-gen-7"
+  },
+  {
     "id": "lenovo-ideapad-3-15",
     "hersteller": "Lenovo",
     "titel": "IdeaPad 3 (15 Zoll)",
