@@ -1,0 +1,57 @@
+name: Woechentliches Hardware- & Smartphone-Update
+
+on:
+  schedule:
+    # Läuft jeden Sonntag um 06:00 UTC (07:00 Uhr deutscher Zeit)
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Neue Smartphones und Notebooks per Gemini API ergänzen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 auto_update.py
+
+      - name: Modell-Seiten und Sitemap aktualisieren
+        run: python3 generate_pages.py
+
+      - name: Änderungen auf GitHub committen
+        run: |
+          git config user.name "TechVergleich24 Bot"
+          git config user.email "actions@github.com"
+          git add smartphones.json modelle.json modelle sitemap.xml
+          git diff --staged --quiet || (git commit -m "Auto-update smartphones, notebooks and sitemap" && git push)
+
+      - name: Aktualisierte Sitemap an IndexNow senden
+        run: |
+          python3 -c '
+          import json, urllib.request, xml.etree.ElementTree as ET
+          urls = [e.text.strip() for e in ET.parse("sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps({
+                  "host": "techvergleich24.de",
+                  "key": "0bfe80c8a0c84699bfcf904f5d4936a2",
+                  "keyLocation": "https://techvergleich24.de/0bfe80c8a0c84699bfcf904f5d4936a2.txt",
+                  "urlList": urls
+              }).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+          r = urllib.request.urlopen(req, timeout=25)
+          print(f"IndexNow Status: HTTP {r.status} ({len(urls)} URLs)")
+          '
