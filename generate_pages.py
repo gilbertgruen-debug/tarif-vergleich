@@ -36,6 +36,8 @@ STATISCHE_SEITEN = [
     {"loc": f"{DOMAIN}/berater.html", "priority": "0.9", "changefreq": "weekly"},
     {"loc": f"{DOMAIN}/gpu-berater.html", "priority": "0.9", "changefreq": "weekly"},
     {"loc": f"{DOMAIN}/ssd-berater.html", "priority": "0.9", "changefreq": "weekly"},
+    {"loc": f"{DOMAIN}/smartphone-berater.html", "priority": "0.9", "changefreq": "weekly"},
+    {"loc": f"{DOMAIN}/ratgeber-smartphone-vergleich.html", "priority": "0.8", "changefreq": "weekly"},
     {"loc": f"{DOMAIN}/ratgeber-optiplex-gaming.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-laptop-aufruesten.html", "priority": "0.8", "changefreq": "monthly"},
     {"loc": f"{DOMAIN}/ratgeber-ddr4-ddr5.html", "priority": "0.8", "changefreq": "monthly"},
