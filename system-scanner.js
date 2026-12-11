@@ -38,13 +38,23 @@
     const approxRam = navigator.deviceMemory || null;
     const ua = navigator.userAgent || "";
     let os = "Unbekannt";
-    if (/Windows/i.test(ua)) os = "Windows";
-    else if (/Mac OS/i.test(ua)) os = "macOS";
-    else if (/Linux/i.test(ua)) os = "Linux";
-    else if (/Android/i.test(ua)) os = "Android";
-    else if (/iPhone|iPad/i.test(ua)) os = "iOS";
+    let isMobile = false;
 
-    return { gpu, cores, approxRam, os };
+    if (/Android/i.test(ua)) {
+      os = "Android";
+      isMobile = true;
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      os = "iOS";
+      isMobile = true;
+    } else if (/Windows/i.test(ua)) {
+      os = "Windows";
+    } else if (/Mac OS/i.test(ua)) {
+      os = "macOS";
+    } else if (/Linux/i.test(ua)) {
+      os = "Linux";
+    }
+
+    return { gpu, cores, approxRam, os, isMobile };
   }
 
   function parsePowerShellOutput(text) {
@@ -71,7 +81,6 @@
         continue;
       }
 
-      // RAM-Zeile erkennen (Capacity in Bytes, z.B. 8589934592 3200 26)
       const ramMatch = line.match(/^(\d{9,12})\s+(\d{3,4})\s+(\d{1,2})$/);
       if (ramMatch) {
         totalBytes += Number(ramMatch[1]);
@@ -81,7 +90,6 @@
         continue;
       }
 
-      // GPU-Zeile erkennen
       if (/NVIDIA|GeForce|Radeon|AMD|Intel\(R\)\s+(UHD|Iris|Arc)/i.test(line)) {
         if (!gpuName || /NVIDIA|GeForce|Radeon|Arc/i.test(line)) {
           gpuName = line;
@@ -89,7 +97,6 @@
         continue;
       }
 
-      // Hersteller + Modell erkennen (erste nicht-numerische Zeile mit 2+ Wörtern)
       if (!manufacturer && /^[A-Za-z0-9]/.test(line) && !/^\d+$/.test(line)) {
         const parts = line.split(/\s{2,}/);
         if (parts.length >= 2) {
@@ -174,21 +181,20 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-emerald-600 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full">🔍 Smart-Hardware-Check</span>
-          <span class="text-[11px] text-gray-500">100 % lokal im Browser · Keine Datenspeicherung</span>
+          <span class="text-[11px] text-gray-500">100 % lokal im Browser · DSGVO-konform</span>
         </div>
-        <button id="tv24-scan-btn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-lg transition shadow-sm">
-          ⚡ Mein System jetzt prüfen
+        <button id="tv24-scan-btn" type="button" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition shadow-sm">
+          ⚡ Mein Gerät jetzt prüfen
         </button>
       </div>
 
       <p class="text-xs text-gray-600 leading-relaxed">
-        Du weißt nicht genau, welche Grafikkarte, wie viel RAM oder welches Mainboard verbaut ist? Lasse deine Eckdaten lokal auslesen und erhalte sofort passende Upgrade-Empfehlungen.
+        Lasse deine Gerätedaten direkt lokal im Browser erkennen und finde sofort passende Upgrades oder den optimalen Nachfolger.
       </p>
 
       <div id="tv24-scan-result" class="hidden space-y-4 pt-2 border-t border-gray-100"></div>
     `;
 
-    // Direkt nach dem ersten Hero-/Einleitungsblock einfügen
     const firstChild = main.children[1] || main.firstElementChild;
     if (firstChild && firstChild.nextSibling) {
       main.insertBefore(section, firstChild.nextSibling);
@@ -202,6 +208,36 @@
     scanBtn.addEventListener("click", () => {
       const hw = detectBrowserHardware();
       resultDiv.classList.remove("hidden");
+
+      if (hw.isMobile) {
+        resultDiv.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-900">📱 Smartphone erkannt (${escapeHtml(hw.os)}):</div>
+            <ul class="space-y-1 text-slate-700">
+              <li><strong>Grafik-Einheit:</strong> ${escapeHtml(hw.gpu)}</li>
+              <li><strong>CPU-Kerne:</strong> ${hw.cores ? hw.cores + " Kerne" : "Systemstandard"}</li>
+            </ul>
+            <p class="text-gray-600 pt-1">
+              Du bist gerade am Smartphone unterwegs. Wähle direkt den passenden Schnell-Berater:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <a href="smartphone-berater.html" class="text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2.5 rounded-lg transition">
+                📱 Neues Smartphone finden →
+              </a>
+              <a href="berater.html" class="text-center bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2.5 rounded-lg transition">
+                💻 PC / Laptop RAM prüfen →
+              </a>
+              <a href="ratgeber-ps5-ssd.html" class="text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold px-3.5 py-2 rounded-lg transition">
+                🎮 PS5 Speicher erweitern
+              </a>
+              <a href="ratgeber-steam-deck-ssd.html" class="text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold px-3.5 py-2 rounded-lg transition">
+                🕹️ Steam Deck / ROG Ally SSD
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       const gpuUpgradeQuery = /RTX\s*30|RTX\s*20|GTX|RX\s*5|RX\s*6/i.test(hw.gpu)
         ? "NVIDIA RTX 4070 Super 12GB Grafikkarte"
