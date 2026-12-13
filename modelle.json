@@ -1,5 +1,29 @@
 [
   {
+    "hersteller": "Minisforum",
+    "titel": "UM790 Pro",
+    "kategorie": "Mini-PC",
+    "standardRamGB": 32,
+    "maxRamGB": 64,
+    "slotsInfo": "2x DDR5 SO-DIMM Steckplätze",
+    "ramTyp": "DDR5-5600 SO-DIMM",
+    "hinweisStandard": "In der gängigsten Konfiguration ist der kompakte Mini-PC ab Werk mit 32 GB (2x 16 GB) im schnellen Dual-Channel-Modus bestückt.",
+    "hinweisUpgrade": "Für speicherintensive Workloads oder virtuelle Maschinen empfiehlt sich ein Upgrade auf ein 64-GB-Kit bestehend aus zwei 32-GB-SO-DIMM-Modulen.",
+    "id": "minisforum-um790-pro"
+  },
+  {
+    "hersteller": "HP",
+    "titel": "EliteBook 865 G10",
+    "kategorie": "Notebook",
+    "standardRamGB": 16,
+    "maxRamGB": 64,
+    "slotsInfo": "2x DDR5 SO-DIMM Steckplätze",
+    "ramTyp": "DDR5-5600 SO-DIMM",
+    "hinweisStandard": "Das Business-Notebook wird ab Werk meist mit 16 GB Arbeitsspeicher in einem oder zwei Modulen ausgeliefert.",
+    "hinweisUpgrade": "Durch die zwei frei zugänglichen SO-DIMM-Steckplätze lässt sich der Speicher unkompliziert mit zwei 32-GB-Modulen auf bis zu 64 GB erweitern.",
+    "id": "hp-elitebook-865-g10"
+  },
+  {
     "hersteller": "ASUS",
     "titel": "NUC 14 Pro",
     "kategorie": "Mini-PC",

@@ -286,5 +286,63 @@
     ],
     "id": "nothing-nothing-phone",
     "amazonUrl": "https://www.amazon.de/s?k=Nothing+Nothing+Phone+%283a%29+Pro+%28256+GB%29&tag=techverglei00-21"
+  },
+  {
+    "hersteller": "Honor",
+    "modell": "Honor Magic7 Pro (512 GB)",
+    "os": "Android",
+    "kategorie": "Flaggschiff",
+    "fokus": [
+      "kamera",
+      "akku",
+      "leistung"
+    ],
+    "preisCa": 799,
+    "display": "6,8 Zoll LTPO-OLED, 120 Hz, 2.800 x 1.280 Pixel",
+    "kamera": "50 MP Haupt + 50 MP Ultraweit + 200 MP Periskop-Tele (3x)",
+    "akku": "5.270 mAh, 100 W Kabel / 80 W Kabellos",
+    "chip": "Snapdragon 8 Elite",
+    "badge": "🔋 Blitzschnelles Laden & 200-MP-Zoom",
+    "fazit": "Starkes Kamera-Flaggschiff mit extrem schnellem Laden und hellem 120-Hz-OLED. Dank gesunkener Straßenpreise ein echter Preis-Leistungs-Tipp im High-End-Segment.",
+    "vorteile": [
+      "Sehr starkes 200-MP-Teleobjektiv",
+      "Extrem schnelles 100-W-Laden (auch 80 W kabellos)",
+      "Hohe Leistung dank Snapdragon 8 Elite"
+    ],
+    "nachteile": [
+      "Großes und relativ schweres Gehäuse",
+      "Netzteil nicht im Lieferumfang enthalten"
+    ],
+    "id": "honor-honor-magic7-pro",
+    "amazonUrl": "https://www.amazon.de/s?k=Honor+Honor+Magic7+Pro+%28512+GB%29&tag=techverglei00-21"
+  },
+  {
+    "hersteller": "Motorola",
+    "modell": "Motorola Edge 60 Pro (512 GB)",
+    "os": "Android",
+    "kategorie": "Oberklasse",
+    "fokus": [
+      "akku",
+      "display",
+      "kamera"
+    ],
+    "preisCa": 449,
+    "display": "6,7 Zoll pOLED, 120 Hz, 2.712 x 1.220 Pixel",
+    "kamera": "50 MP Haupt + 50 MP Ultraweit + 10 MP Tele (3x)",
+    "akku": "6.000 mAh, 90 W Kabel / 15 W Kabellos",
+    "chip": "MediaTek Dimensity 8350 Extreme",
+    "badge": "⚡ 6.000-mAh-Ausdauerwunder",
+    "fazit": "Ausdauernder Allrounder mit riesigem 6.000-mAh-Akku, großzügigem Speicher und Triple-Kamera inklusive 3fach-Zoom. Ideal für Preisbewusste mit hohem Anspruch an die Ausstattung.",
+    "vorteile": [
+      "Riesiger 6.000-mAh-Akku mit 90-W-Laden",
+      "512 GB Speicher und IP68/IP69-Schutz",
+      "Vielseitige Triple-Kamera mit 3fach-Zoom"
+    ],
+    "nachteile": [
+      "Kürzerer Update-Support als bei Samsung oder Google",
+      "Stark abgerundetes Display nicht für jeden Geschmack"
+    ],
+    "id": "motorola-motorola-edge-60-pro",
+    "amazonUrl": "https://www.amazon.de/s?k=Motorola+Motorola+Edge+60+Pro+%28512+GB%29&tag=techverglei00-21"
   }
 ]
