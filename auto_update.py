@@ -1,6 +1,8 @@
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -9,7 +11,7 @@ AMAZON_TAG = "techverglei00-21"
 MODEL_ID = "gemini-4-hydrogen"
 
 
-def call_gemini(prompt: str) -> str:
+def call_gemini(prompt: str, retries: int = 3, delay: int = 15, timeout: int = 120) -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
     payload = json.dumps(
         {
@@ -30,9 +32,38 @@ def call_gemini(prompt: str) -> str:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return data["candidates"][0]["content"]["parts"][0]["text"]
+
+    last_error = None
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return data["candidates"][0]["content"]["parts"][0]["text"]
+        except urllib.error.HTTPError as e:
+            last_error = e
+            if e.code in (429, 500, 503) and attempt < retries:
+                print(
+                    f"API-Fehler HTTP {e.code} bei Versuch {attempt}/{retries}. "
+                    f"Warte {delay} Sekunden vor dem nächsten Versuch..."
+                )
+                time.sleep(delay)
+                delay *= 2  # Pause verdoppeln: 15s -> 30s
+            else:
+                raise
+        except (TimeoutError, urllib.error.URLError) as e:
+            last_error = e
+            if attempt < retries:
+                print(
+                    f"Netzwerk-/Timeout-Fehler ({e}) bei Versuch {attempt}/{retries}. "
+                    f"Warte {delay} Sekunden vor dem nächsten Versuch..."
+                )
+                time.sleep(delay)
+                delay *= 2
+            else:
+                raise
+
+    if last_error:
+        raise last_error
 
 
 def slugify(text: str) -> str:
